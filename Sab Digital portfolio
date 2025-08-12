@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAB DIGITAL — Your Web3 Creativity Partner</title>
+
+  <!-- Tech font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green:#12b76a; /* primary */
+      --dark:#0b0b0b; /* page bg */
+      --muted:#e9ecef; /* light */
+      --accent:#0f1724; /* near-black */
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Orbitron', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--dark) 0%, #071018 100%);
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:20px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      overflow:hidden;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--green),#0dd38a);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;font-size:18px
+    }
+    .brand h1{margin:0;font-size:18px;color:var(--muted);letter-spacing:0.6px}
+    .brand p{margin:0;font-size:12px;color:#9fb8aa}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px;border-radius:8px}
+    nav a.cta{background:var(--green);color:var(--accent);font-weight:700}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin:8px 0 28px;
+    }
+    .hero-left{padding:10px}
+    .title{font-size:28px;margin:0 0 6px;color:#ffffff}
+    .eyebrow{color:var(--green);font-weight:700;font-size:13px}
+    .tagline{font-size:16px;color:#cfeee0;margin-bottom:12px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--green);color:var(--accent)}
+    .btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+
+    /* Quick stats / services */
+    .services{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .card{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);min-width:150px}
+    .card h4{margin:0 0 6px;color:var(--muted);font-size:13px}
+    .card p{margin:0;color:#9fb8aa;font-size:12px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .media{background:#071017;border-radius:10px;overflow:hidden;min-height:140px;display:flex;align-items:center;justify-content:center}
+    .media img, .media video{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* About & Contact */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .about{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:14px;border-radius:10px}
+    .about h3{margin-top:0}
+
+    form.contact{background:linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px}
+    label{display:block;font-size:12px;color:#9fb8aa;margin-bottom:6px}
+    input, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);font-family:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .submit-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.03)}
+    .socials{display:flex;gap:10px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.02);text-decoration:none;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+      .brand h1{font-size:16px}
+      .title{font-size:24px}
+    }
+    @media (max-width:520px){
+      body{padding:12px}
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+      .brand p{display:none}
+      .gallery{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      .title{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SD</div>
+        <div>
+          <h1>SAB DIGITAL</h1>
+          <p>Your Web3 creativity partner</p>
+        </div>
+      </div>
+
+      <nav>
+        <a class="cta" href="#contact">Hire me</a>
+        <a href="#gallery">Work</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div class="eyebrow">Freelance — Web3 & Motion</div>
+        <h2 class="title">Professional design, motion graphics, and Web3 content that wins clients.</h2>
+        <p class="tagline">I craft visual identities, motion stories, and short-form video that help crypto projects and creators connect, convert, and grow.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Work with me</a>
+          <a class="btn btn-ghost" href="#gallery">See work</a>
+        </div>
+
+        <div class="services" aria-hidden="false">
+          <div class="card"><h4>Motion Graphics</h4><p>Explainer, ads, short loops</p></div>
+          <div class="card"><h4>Brand & Visuals</h4><p>Logos, identity, social kits</p></div>
+          <div class="card"><h4>Content for Web3</h4><p>Token launches, pitch visuals</p></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Gallery: replace placeholders with your images/videos. Use relative paths or hosted URLs. -->
+    <section id="gallery">
+      <h3 style="margin:6px 0;color:#dff7e8">Selected work</h3>
+      <div class="gallery">
+        <!-- Example image placeholder -->
+        <div class="media">
+          <img src="assets/placeholder-1.jpg" alt="Project 1 - replace with your image">
+        </div>
+
+        <!-- Example video placeholder (replace src and poster) -->
+        <div class="media">
+          <video controls poster="assets/video-poster-1.jpg">
+            <source src="assets/project-video-1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="media">
+          <img src="assets/placeholder-2.jpg" alt="Project 3 - replace with your image">
+        </div>
+
+        <div class="media">
+          <img src="assets/placeholder-3.jpg" alt="Project 4 - replace with your image">
+        </div>
+
+        <div class="media">
+          <video controls poster="assets/video-poster-2.jpg">
+            <source src="assets/project-video-2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="media">
+          <img src="assets/placeholder-4.jpg" alt="Project 6 - replace with your image">
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="about" id="about">
+        <h3>About — SAB DIGITAL</h3>
+        <p style="color:#cfeee0">I am a professional content creator, video editor, and motion graphics designer focused on Web3 and crypto projects. I design visual identities, craft short-form and long-form motion pieces, and deliver marketing assets that help projects attract users and investors. I work with a client-first approach: clear timelines, versioned deliveries, and formats ready for social and web.</p>
+
+        <ul style="margin-top:12px;color:#9fb8aa">
+          <li>Services: Motion graphics · Brand identity · Video editing · Social content</li>
+          <li>Available for freelance & contract work</li>
+          <li>Preferred tools: Alight Motion · Canva · Premiere Pro</li>
+        </ul>
+      </div>
+
+      <aside>
+        <div class="contact-panel">
+          <h3 id="contact">Contact</h3>
+
+          <!-- Simple contact form that opens the user's email client (free/no backend) -->
+          <form class="contact" id="contactForm" onsubmit="return sendEmail();">
+            <label for="name">Your name</label>
+            <input id="name" name="name" placeholder="Jane Doe" required />
+
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required />
+
+            <label for="message">Message (brief)</label>
+            <textarea id="message" name="message" placeholder="Project / budget / deadline" required></textarea>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-primary">Send email</button>
+              <a class="btn btn-ghost" href="mailto:technova2027@gmail.com">Or email me</a>
+            </div>
+
+            <p style="font-size:12px;color:#8fb6a1;margin-top:8px">I typically reply within 24–48 hours. Please include links & brief scope.</p>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>
+        <strong style="color:#fff">SAB DIGITAL</strong>
+        <div style="font-size:12px;color:#9fb8aa">Your Web3 Creativity Partner</div>
+      </div>
+
+      <div class="socials" aria-label="Social links">
+        <a title="X / Twitter" href="https://x.com/sab_digitall" target="_blank" rel="noopener">X</a>
+        <a title="LinkedIn" href="https://www.linkedin.com/public-profile/settings" target="_blank" rel="noopener">in</a>
+        <a title="Instagram" href="https://www.instagram.com/sab_digitall?igsh=MTl6MmdrNTljbDB5ZA==" target="_blank" rel="noopener">IG</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function sendEmail(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message) return false;
+
+      const subject = encodeURIComponent('Project enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + message + '\n\n--\nSent from SAB DIGITAL portfolio');
+
+      // opens user's email client with pre-filled message (free)
+      window.location.href = `mailto:technova2027@gmail.com?subject=${subject}&body=${body}`;
+      return false; // prevent normal submit
+    }
+  </script>
+</body>
+</html>
